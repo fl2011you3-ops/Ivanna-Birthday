@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С днём рождения, Иванна!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Oswald:wght@500;600;700&family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#150A2C;
+    --bg-mid:#2A1658;
+    --card:rgba(255,255,255,0.07);
+    --card-border:rgba(255,255,255,0.14);
+    --violet:#8B5CF6;
+    --pink:#FF5DA2;
+    --yellow:#FFC93C;
+    --cyan:#4FE0C4;
+    --cream:#F5EFFF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  html.locked, html.locked body{overflow:hidden;height:100%;}
+  body{
+    font-family:'Nunito',sans-serif;
+    background:
+      radial-gradient(circle at 12% 15%, rgba(139,92,246,0.30), transparent 45%),
+      radial-gradient(circle at 88% 85%, rgba(255,93,162,0.22), transparent 45%),
+      var(--bg-deep);
+    color:var(--cream);
+  }
+  h1,h2,h3,.display{font-family:'Unbounded',sans-serif;}
+  .label-font{font-family:'Oswald',sans-serif;}
+
+  section{
+    position:relative;
+    padding:120px 20px;
+    max-width:720px;
+    margin:0 auto;
+  }
+
+  /* ---------- COVER / GIFT BOX ---------- */
+  #cover{
+    position:fixed;
+    inset:0;
+    z-index:999;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+    background:
+      radial-gradient(circle at 20% 25%, rgba(139,92,246,0.35), transparent 50%),
+      radial-gradient(circle at 80% 75%, rgba(255,93,162,0.25), transparent 50%),
+      var(--bg-deep);
+    transition:opacity .6s ease, visibility .6s ease;
+  }
+  #cover.hide{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+  }
+  .cover-eyebrow{
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    letter-spacing:0.15em;
+    color:var(--cyan);
+    font-size:14px;
+    margin-bottom:26px;
+    opacity:0.85;
+  }
+  .gift{
+    width:180px;
+    height:160px;
+    position:relative;
+    cursor:pointer;
+  }
+  .gift-base{
+    position:absolute;
+    bottom:0;left:0;right:0;
+    height:120px;
+    background:linear-gradient(160deg,var(--pink),#C63A80);
+    border-radius:12px;
+    box-shadow:0 25px 50px -20px rgba(255,93,162,0.5);
+    transition:transform .5s cubic-bezier(.4,.2,.2,1), opacity .5s ease;
+  }
+  .gift-lid{
+    position:absolute;
+    top:0;left:0;right:0;
+    height:42px;
+    background:linear-gradient(160deg,#FF7CB8,var(--pink));
+    border-radius:12px 12px 0 0;
+  }
+  .gift-base::after{
+    content:'';
+    position:absolute;
+    inset:-30px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,255,255,0.95), rgba(255,255,255,0) 68%);
+    opacity:0;
+    pointer-events:none;
+  }
+  .gift-ribbon{
+    position:absolute;
+    top:0;bottom:0;left:50%;
+    width:16px;
+    margin-left:-8px;
+    background:linear-gradient(90deg, #E6B22E, var(--yellow) 35%, var(--yellow) 65%, #E6B22E);
+    z-index:2;
+  }
+  .gift-ribbon-h{
+    position:absolute;
+    left:0;right:0;
+    top:92px;
+    height:16px;
+    background:linear-gradient(180deg, #E6B22E, var(--yellow) 35%, var(--yellow) 65%, #E6B22E);
+    z-index:2;
+  }
+  .gift-bow{
+    position:absolute;
+    top:-30px;left:50%;
+    transform:translateX(-50%);
+    width:64px;height:32px;
+    z-index:3;
+  }
+  .gift-bow::before,.gift-bow::after{
+    content:'';
+    position:absolute;
+    top:0;
+    width:32px;height:28px;
+    background:var(--yellow);
+    border-radius:50% 50% 50% 0;
+  }
+  .gift-bow::before{left:0;transform:rotate(-25deg);}
+  .gift-bow::after{right:0;transform:rotate(25deg) scaleX(-1);}
+  .gift-bow-knot{
+    position:absolute;
+    top:-20px;left:50%;
+    transform:translateX(-50%);
+    width:14px;height:14px;
+    background:#E6B22E;
+    border-radius:50%;
+    z-index:4;
+  }
+
+  .gift.opening .gift-base{
+    animation:giftSquash .55s ease;
+  }
+  .gift.opening .gift-base::after{
+    animation:giftFlash .5s ease;
+    animation-delay:.18s;
+  }
+  .gift.opening .gift-lid{
+    animation:giftLidFly .75s cubic-bezier(.22,1.4,.4,1) forwards;
+    animation-delay:.16s;
+  }
+  .gift.opening .gift-bow{
+    animation:giftLidFly .75s cubic-bezier(.22,1.4,.4,1) forwards;
+    animation-delay:.16s;
+  }
+  .gift.opening .gift-bow-knot{
+    animation:giftLidFly .75s cubic-bezier(.22,1.4,.4,1) forwards;
+    animation-delay:.16s;
+  }
+  @keyframes giftSquash{
+    0%{transform:scale(1,1);}
+    35%{transform:scale(1.1,0.82);}
+    60%{transform:scale(0.93,1.08);}
+    100%{transform:scale(1,1);}
+  }
+  @keyframes giftFlash{
+    0%{opacity:0;}
+    45%{opacity:0.85;}
+    100%{opacity:0;}
+  }
+  @keyframes giftLidFly{
+    0%{transform:translateY(0) rotate(0deg); opacity:1;}
+    55%{transform:translateY(-85px) rotate(-16deg); opacity:1;}
+    100%{transform:translateY(-190px) rotate(-38deg); opacity:0;}
+  }
+  .cover-hint{
+    margin-top:30px;
+    font-size:14px;
+    font-weight:700;
+    opacity:0.65;
+  }
+  .mini-confetti{
+    position:fixed;
+    width:8px;height:8px;
+    border-radius:2px;
+    pointer-events:none;
+    z-index:1000;
+  }
+
+  /* ---------- SITE WRAP ---------- */
+  #site{
+    position:relative;
+    z-index:2;
+    opacity:0;
+    transition:opacity .7s ease;
+  }
+  #site.show{opacity:1;}
+
+  /* ---------- HERO ---------- */
+  #hero{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px 20px;
+    max-width:none;
+  }
+  canvas#confetti-canvas{
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+    pointer-events:none;
+    z-index:1;
+  }
+  .ticket{
+    position:relative;
+    z-index:2;
+    background:var(--card);
+    backdrop-filter:blur(16px);
+    border-radius:20px;
+    padding:36px 30px 40px;
+    max-width:420px;
+    width:100%;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.5);
+    transform:rotate(-2deg);
+    border:2px dashed var(--card-border);
+  }
+  .ticket-eyebrow{
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    letter-spacing:0.14em;
+    font-size:14px;
+    color:var(--yellow);
+  }
+  .ticket h1{
+    font-size:clamp(32px,7vw,46px);
+    line-height:1.08;
+    margin:14px 0 10px;
+    color:var(--cream);
+  }
+  .ticket .name{
+    color:var(--pink);
+  }
+  .ticket-sub{
+    font-size:15px;
+    font-weight:700;
+    color:var(--cream);
+    opacity:0.7;
+    margin-bottom:22px;
+  }
+  .ticket-divider{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:18px 0;
+    color:var(--cream);
+    opacity:0.25;
+  }
+  .ticket-divider::before,.ticket-divider::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:currentColor;
+  }
+  .ticket-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    margin-bottom:10px;
+  }
+  .ticket-row:last-child{margin-bottom:0;}
+  .ticket-row span:last-child{color:var(--cyan);}
+  .scroll-hint{
+    margin-top:34px;
+    font-size:13px;
+    font-weight:700;
+    opacity:0.5;
+    z-index:2;
+  }
+  .bounce{animation:bounce 1.8s ease-in-out infinite;}
+  @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
+
+  /* ---------- SCOREBOARD ---------- */
+  #scoreboard{text-align:center;}
+  #scoreboard .eyebrow, #scoreboard h2{text-align:center;}
+  .eyebrow{
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    color:var(--yellow);
+    letter-spacing:0.16em;
+    font-size:15px;
+    margin-bottom:12px;
+  }
+  #scoreboard h2{font-size:clamp(26px,5vw,34px);margin-bottom:46px;}
+  .board{
+    background:var(--bg-mid);
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    padding:34px 20px;
+    color:#fff;
+    box-shadow:0 25px 50px -25px rgba(0,0,0,0.6);
+  }
+  .board-teams{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:22px;
+  }
+  .board-team{
+    flex:1;
+    text-align:center;
+  }
+  .board-team .label{
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.08em;
+    opacity:0.65;
+  }
+  .board-score{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(48px,12vw,72px);
+    line-height:1;
+    color:var(--yellow);
+  }
+  .board-vs{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:20px;
+    opacity:0.4;
+    padding-top:14px;
+  }
+  .board-caption{
+    margin-top:22px;
+    font-size:14px;
+    opacity:0.75;
+    font-weight:600;
+  }
+
+  /* ---------- VIOLIN ---------- */
+  #violin{text-align:center;}
+  #violin .eyebrow, #violin h2{text-align:center;}
+  .violin-wrap{
+    background:var(--card);
+    backdrop-filter:blur(16px);
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    padding:44px 20px 30px;
+    box-shadow:0 25px 50px -25px rgba(0,0,0,0.5);
+  }
+  .strings{
+    display:flex;
+    justify-content:center;
+    gap:24px;
+    height:190px;
+    align-items:center;
+    margin-bottom:16px;
+    position:relative;
+  }
+  .string{
+    width:3px;
+    height:170px;
+    background:linear-gradient(180deg,#ffffff,#f3edff 60%,#ffffff);
+    border-radius:4px;
+    cursor:pointer;
+    transform-origin:center;
+    transition:box-shadow .2s;
+    box-shadow:0 0 3px rgba(255,255,255,0.5);
+  }
+  .string:hover{box-shadow:0 0 14px rgba(255,255,255,0.85);}
+  .string.plucked{animation:pluck .5s ease;}
+  @keyframes pluck{
+    0%{transform:scaleX(1);}
+    20%{transform:translateX(8px) scaleX(1);}
+    40%{transform:translateX(-7px) scaleX(1);}
+    60%{transform:translateX(4px) scaleX(1);}
+    80%{transform:translateX(-2px) scaleX(1);}
+    100%{transform:translateX(0) scaleX(1);}
+  }
+  .note{
+    position:absolute;
+    font-size:22px;
+    pointer-events:none;
+    opacity:0;
+  }
+  .note.fly{animation:flyNote 1s ease-out forwards;}
+  @keyframes flyNote{
+    0%{opacity:1;transform:translateY(0) rotate(0deg);}
+    100%{opacity:0;transform:translateY(-100px) rotate(20deg);}
+  }
+  .violin-caption{font-size:14px;font-weight:700;opacity:0.55;margin-top:8px;}
+  #violin p.lead{font-size:17px;font-weight:600;margin-top:28px;line-height:1.6;opacity:0.9;}
+
+  /* ---------- BOW ---------- */
+  .bow{
+    position:absolute;
+    top:6px;
+    left:50%;
+    width:170px;
+    height:14px;
+    margin-left:-85px;
+    cursor:grab;
+    touch-action:none;
+    transform:rotate(-3deg);
+    transition:transform .25s ease, top .25s ease;
+    z-index:5;
+  }
+  .bow.dragging{cursor:grabbing; transition:none;}
+  .bow-stick{
+    position:absolute;
+    left:8px;right:8px;
+    top:5px;
+    height:4px;
+    border-radius:3px;
+    background:linear-gradient(180deg,#C98A3E,#8A5A22);
+    box-shadow:0 1px 2px rgba(0,0,0,0.4);
+  }
+  .bow-hair{
+    position:absolute;
+    left:0;right:0;
+    top:9px;
+    height:2px;
+    background:linear-gradient(90deg,rgba(255,255,255,0.2),rgba(255,255,255,0.9) 12%,rgba(255,255,255,0.9) 88%,rgba(255,255,255,0.2));
+  }
+  .bow-frog{
+    position:absolute;
+    left:-2px;
+    top:1px;
+    width:14px;
+    height:12px;
+    border-radius:2px 4px 4px 2px;
+    background:linear-gradient(160deg,#2b2b2b,#111);
+  }
+  .bow-tip{
+    position:absolute;
+    right:-1px;
+    top:4px;
+    width:9px;
+    height:6px;
+    border-radius:0 6px 6px 0;
+    background:#C98A3E;
+  }
+  .bow-hint{
+    position:absolute;
+    top:-24px;left:50%;
+    transform:translateX(-50%);
+    white-space:nowrap;
+    font-size:12px;
+    font-weight:700;
+    opacity:0.55;
+  }
+  #violin{overflow:visible;}
+
+  /* ---------- FAN CARD ---------- */
+  #fancard{text-align:center;}
+  #fancard .eyebrow, #fancard h2{text-align:center;}
+  .card-flip{
+    perspective:1200px;
+    width:260px;
+    height:360px;
+    margin:0 auto;
+    cursor:pointer;
+  }
+  .card-inner{
+    position:relative;
+    width:100%;
+    height:100%;
+    transition:transform .7s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .card-flip.flipped .card-inner{transform:rotateY(180deg);}
+  .card-face{
+    position:absolute;
+    inset:0;
+    backface-visibility:hidden;
+    border-radius:18px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    box-shadow:0 25px 50px -22px rgba(0,0,0,0.6);
+    border:1px solid var(--card-border);
+  }
+  .card-front{
+    background:linear-gradient(160deg,var(--violet),#5B2FBF);
+    color:#fff;
+  }
+  .card-front .num, .card-back .num{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:110px;
+    line-height:1;
+    -webkit-text-stroke:2px rgba(255,255,255,0.6);
+    color:rgba(255,255,255,0.15);
+  }
+  .card-front .role, .card-back .role{
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    letter-spacing:0.12em;
+    font-size:14px;
+    margin-top:10px;
+    opacity:0.85;
+  }
+  .card-front .idol-name{
+    font-family:'Unbounded',sans-serif;
+    font-weight:600;
+    font-size:20px;
+    margin-top:8px;
+  }
+  .ball{
+    width:46px;height:46px;
+    border-radius:50%;
+    background:
+      radial-gradient(circle at 30% 30%, #fff, #eee 60%),
+      #fff;
+    position:relative;
+    margin-bottom:14px;
+    box-shadow:inset 0 -6px 10px rgba(0,0,0,0.15);
+  }
+  .ball::before{
+    content:'⬟';
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-52%);
+    font-size:20px;
+    color:#1a1a1a;
+  }
+  .card-back{
+    background:linear-gradient(160deg,var(--pink),#B5306F);
+    color:#fff;
+    transform:rotateY(180deg);
+    font-size:14px;
+    font-weight:600;
+    line-height:1.55;
+  }
+  .card-back .num{
+    font-size:90px;
+    margin-bottom:2px;
+  }
+  .card-back .back-title{
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    letter-spacing:0.1em;
+    font-size:15px;
+    margin-bottom:12px;
+    opacity:0.85;
+  }
+  .card-hint{font-size:13px;font-weight:700;opacity:0.45;margin-top:20px;}
+
+  /* ---------- WISH ---------- */
+  #wish{text-align:center;}
+  #wish .eyebrow, #wish h2{text-align:center;}
+  #wish p{margin-bottom:30px;font-weight:600;opacity:0.85;}
+  .wish-btn{
+    font-family:'Unbounded',sans-serif;
+    font-size:18px;
+    font-weight:600;
+    color:#fff;
+    background:linear-gradient(135deg,var(--pink),#C63A80);
+    border:none;
+    padding:16px 34px;
+    border-radius:50px;
+    cursor:pointer;
+    box-shadow:0 18px 35px -12px rgba(255,93,162,0.55);
+    transition:transform .15s;
+  }
+  .wish-btn:hover{transform:translateY(-2px);}
+  .wish-btn:active{transform:translateY(1px);}
+  .balloon{
+    position:fixed;
+    bottom:-60px;
+    width:44px;
+    height:56px;
+    border-radius:50% 50% 50% 50%/58% 58% 42% 42%;
+    z-index:50;
+    pointer-events:none;
+  }
+  .balloon::after{
+    content:'';
+    position:absolute;
+    bottom:-14px;
+    left:50%;
+    width:2px;
+    height:16px;
+    background:rgba(255,255,255,0.4);
+  }
+
+  /* ---------- FINAL MESSAGE ---------- */
+  #final{
+    text-align:center;
+    padding-bottom:120px;
+  }
+  #final .letter{
+    background:var(--card);
+    backdrop-filter:blur(16px);
+    border:1px solid var(--card-border);
+    border-radius:18px;
+    padding:40px 30px;
+    box-shadow:0 25px 50px -25px rgba(0,0,0,0.5);
+    font-size:16px;
+    line-height:1.8;
+    text-align:left;
+  }
+  #final .letter p{margin-bottom:20px;}
+  #final .letter p:last-child{margin-bottom:0;}
+  #final h2{margin-bottom:30px;text-align:center;}
+  .signature{
+    margin-top:26px;
+    text-align:left;
+    font-family:'Unbounded',sans-serif;
+    font-weight:700;
+    font-size:clamp(22px,5vw,28px);
+    color:var(--yellow);
+    letter-spacing:0.01em;
+  }
+
+  footer{
+    text-align:center;
+    padding:40px;
+    font-size:13px;
+    opacity:0.4;
+    font-weight:700;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div id="cover">
+  <div class="cover-eyebrow">ПОДАРОК ДЛЯ ИВАННЫ</div>
+  <div class="gift" id="gift">
+    <div class="gift-bow"></div>
+    <div class="gift-bow-knot"></div>
+    <div class="gift-lid"></div>
+    <div class="gift-base"></div>
+    <div class="gift-ribbon-h"></div>
+    <div class="gift-ribbon"></div>
+  </div>
+  <div class="cover-hint bounce">нажми на коробку, чтобы открыть</div>
+</div>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div id="site">
+
+<section id="hero">
+  <div class="ticket">
+    <div class="ticket-eyebrow">МАТЧ ДНЯ · СОЛЬНЫЙ ВЫХОД</div>
+    <h1>С днём<br>рождения,<br><span class="name">Иванна!</span></h1>
+    <div class="ticket-sub">Финальный свисток детства — начинается 12&nbsp;сезон</div>
+    <div class="ticket-divider"></div>
+    <div class="ticket-row"><span>Дата</span><span>1 августа</span></div>
+    <div class="ticket-row"><span>Статус</span><span>Именинница</span></div>
+    <div class="ticket-row"><span>Допуск</span><span>VIP навсегда</span></div>
+  </div>
+  <div class="scroll-hint bounce">↓ листай вниз ↓</div>
+</section>
+
+<section id="scoreboard">
+  <div class="eyebrow">ТАБЛО</div>
+  <h2>Счёт матча уже не изменить</h2>
+  <div class="board">
+    <div class="board-teams">
+      <div class="board-team">
+        <div class="label">ИВАННА</div>
+        <div class="board-score" id="score-ivanna">0</div>
+      </div>
+      <div class="board-vs">:</div>
+      <div class="board-team">
+        <div class="label">ДЕТСТВО</div>
+        <div class="board-score">0</div>
+      </div>
+    </div>
+    <div class="board-caption" id="board-caption">Матч начинается...</div>
+  </div>
+</section>
+
+<section id="violin">
+  <div class="eyebrow">СОЛО</div>
+  <h2>Дёрни за струну</h2>
+  <div class="violin-wrap">
+    <div class="strings" id="strings">
+      <div class="bow" id="bow">
+        <div class="bow-hint" id="bowHint">веди смычком по струнам</div>
+        <div class="bow-frog"></div>
+        <div class="bow-stick"></div>
+        <div class="bow-hair"></div>
+        <div class="bow-tip"></div>
+      </div>
+    </div>
+    <div class="violin-caption">каждая нота — маленькая победа</div>
+    <p class="lead">Ты умеешь то, что не даётся многим: заставлять инструмент говорить. Пусть в новом году будет ещё больше сцен, аплодисментов и уверенности в каждом смычке.</p>
+  </div>
+</section>
+
+<section id="fancard">
+  <div class="eyebrow">ФАН-КАРТОЧКА</div>
+  <h2>Твой кумир против тебя</h2>
+  <div class="card-flip" id="cardFlip">
+    <div class="card-inner">
+      <div class="card-face card-front">
+        <div class="num">10</div>
+        <div class="role">НОМЕР БАРСЕЛОНЫ</div>
+        <div class="idol-name">Ламин Ямаль</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="num">12</div>
+        <div class="back-title">А У ТЕБЯ НОМЕР</div>
+        <p>В 17 он стал звездой большого поля. Тебе — 12, и ты уже звезда своего: скрипки, семьи, всех, кто рядом. Дальше будет только громче.</p>
+      </div>
+    </div>
+  </div>
+  <div class="card-hint">нажми, чтобы перевернуть карточку</div>
+</section>
+
+<section id="wish">
+  <div class="eyebrow">ЖЕЛАНИЕ</div>
+  <h2>Пора загадывать</h2>
+  <p>Нажми на кнопку — и пусть год будет именно таким, каким ты его придумаешь.</p>
+  <button class="wish-btn" id="wishBtn">Загадать желание 🎈</button>
+</section>
+
+<section id="final">
+  <div class="eyebrow">ПОСЛЕДНИЙ СВИСТОК</div>
+  <h2>Иванна, это тебе</h2>
+  <div class="letter">
+    <p>С 12-летием! Это тот возраст, когда всё только начинает по-настоящему получаться — и на скрипке, и в жизни.</p>
+    <p>Пусть в этом году будет столько же голов, сколько нот в твоих любимых партиях, и столько же побед, сколько у твоего любимого номера десятого на поле.</p>
+    <p>Обнимаю крепко-крепко. С днём рождения! 💛</p>
+    <div class="signature">— твой брат Федя</div>
+  </div>
+</section>
+
+<footer>сделано с любовью · 1 августа</footer>
+
+</div>
+
+<script>
+const palette = ['#FF5DA2','#FFC93C','#4FE0C4','#8B5CF6'];
+
+// ---------- Cover / gift box open ----------
+document.documentElement.classList.add('locked');
+const cover = document.getElementById('cover');
+const gift = document.getElementById('gift');
+const site = document.getElementById('site');
+let opened = false;
+
+function miniBurst(x,y,count){
+  for(let i=0;i<count;i++){
+    const el = document.createElement('div');
+    el.className = 'mini-confetti';
+    el.style.left = x+'px';
+    el.style.top = y+'px';
+    el.style.background = palette[Math.floor(Math.random()*palette.length)];
+    document.body.appendChild(el);
+    const angle = Math.random()*2*Math.PI;
+    const dist = 90 + Math.random()*200;
+    const dx = Math.cos(angle)*dist;
+    const dy = Math.sin(angle)*dist - 120;
+    el.style.transition = 'transform 0.9s cubic-bezier(.2,.8,.2,1), opacity 0.9s ease';
+    requestAnimationFrame(()=>{
+      el.style.transform = `translate(${dx}px, ${dy+320}px) rotate(${Math.random()*360}deg)`;
+      el.style.opacity = '0';
+    });
+    setTimeout(()=>el.remove(), 950);
+  }
+}
+
+function openGift(){
+  if(opened) return;
+  opened = true;
+  gift.classList.add('opening');
+  const rect = gift.getBoundingClientRect();
+  setTimeout(()=>{
+    miniBurst(rect.left+rect.width/2, rect.top+10, 34);
+  }, 260);
+  setTimeout(()=>{
+    cover.classList.add('hide');
+    document.documentElement.classList.remove('locked');
+    site.classList.add('show');
+    startConfetti();
+  }, 950);
+}
+gift.addEventListener('click', openGift);
+
+// ---------- Confetti canvas (hero) ----------
+const canvas = document.getElementById('confetti-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, pieces = [];
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function resize(){
+  W = canvas.width = canvas.offsetWidth;
+  H = canvas.height = canvas.offsetHeight;
+}
+window.addEventListener('resize', resize);
+
+function spawnPiece(x,y){
+  return {
+    x: x ?? Math.random()*W,
+    y: y ?? -20,
+    r: 4 + Math.random()*5,
+    c: palette[Math.floor(Math.random()*palette.length)],
+    vy: 1 + Math.random()*2,
+    vx: (Math.random()-0.5)*2,
+    rot: Math.random()*360,
+    vr: (Math.random()-0.5)*8
+  };
+}
+
+function tick(){
+  ctx.clearRect(0,0,W,H);
+  pieces.forEach(p=>{
+    p.y += p.vy;
+    p.x += p.vx;
+    p.rot += p.vr;
+    if(p.y > H+20){ p.y = -20; p.x = Math.random()*W; }
+    ctx.save();
+    ctx.translate(p.x,p.y);
+    ctx.rotate(p.rot*Math.PI/180);
+    ctx.fillStyle = p.c;
+    ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*0.6);
+    ctx.restore();
+  });
+  if(!reduceMotion) requestAnimationFrame(tick);
+}
+
+function startConfetti(){
+  resize();
+  pieces = [];
+  for(let i=0;i<65;i++) pieces.push(spawnPiece(Math.random()*W, Math.random()*H));
+  tick();
+}
+
+document.addEventListener('click', (e)=>{
+  if(!opened) return;
+  for(let i=0;i<14;i++) pieces.push(spawnPiece(e.clientX, e.clientY));
+  if(pieces.length > 220) pieces.splice(0, pieces.length-220);
+});
+
+// ---------- Scoreboard counter ----------
+const scoreEl = document.getElementById('score-ivanna');
+const captionEl = document.getElementById('board-caption');
+let scored = false;
+function animateScore(){
+  if(scored) return;
+  scored = true;
+  let n = 0;
+  const target = 12;
+  const interval = setInterval(()=>{
+    n++;
+    scoreEl.textContent = n;
+    if(n >= target){
+      clearInterval(interval);
+      captionEl.textContent = 'Финальный счёт: 12 лет побед';
+    }
+  }, 110);
+}
+const boardObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) animateScore();
+  });
+}, {threshold:0.5});
+boardObserver.observe(document.getElementById('scoreboard'));
+
+// ---------- Violin strings + bow sound ----------
+const stringsWrap = document.getElementById('strings');
+const bow = document.getElementById('bow');
+const bowHint = document.getElementById('bowHint');
+const notes = ['♪','♫','♩','♬'];
+
+// Frequencies matching violin open strings G3 D4 A4 E5, spread across the 4 UI strings
+const stringFreqs = [196.00, 293.66, 440.00, 659.25];
+
+let audioCtx = null;
+let masterBus = null;
+let bodyIR = null; // convolution impulse emulating a wooden resonant body
+
+function getAudioCtx(){
+  if(!audioCtx){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(AC){
+      audioCtx = new AC();
+      masterBus = audioCtx.createGain();
+      masterBus.gain.value = 0.85;
+      masterBus.connect(audioCtx.destination);
+      bodyIR = buildBodyImpulse(audioCtx);
+    }
+  }
+  if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+// A short synthetic "room + wood body" impulse response: a handful of decaying
+// resonant reflections rather than white reverb, so sustained tones pick up a
+// wooden, boxy resonance instead of sounding like a bare oscillator.
+function buildBodyImpulse(ctx){
+  const rate = ctx.sampleRate;
+  const len = Math.floor(rate*0.35);
+  const buf = ctx.createBuffer(2, len, rate);
+  const resonances = [280, 460, 700, 1100, 1900];
+  for(let ch=0; ch<2; ch++){
+    const data = buf.getChannelData(ch);
+    for(let i=0;i<len;i++){
+      const t = i/rate;
+      let s = 0;
+      resonances.forEach((f,idx)=>{
+        const decay = Math.exp(-t*(9+idx*3));
+        s += Math.sin(2*Math.PI*f*t + idx)*decay;
+      });
+      s += (Math.random()*2-1)*Math.exp(-t*40)*0.4;
+      data[i] = s*0.18;
+    }
+  }
+  return buf;
+}
+
+// One "voice" per currently-bowed string: a bank of harmonic oscillators
+// (sawtooth-derived spectrum shaped by formant filters) plus continuous
+// filtered noise for bow friction. Sustain is held open-ended and only
+// released when the bow leaves the string, giving the long, drawn-out
+// character of an actually-played note instead of a fixed-length pluck.
+const activeVoices = {};
+
+function startBowNote(i){
+  const ctx = getAudioCtx();
+  if(!ctx) return;
+  if(activeVoices[i]) return; // already sounding
+  const freq = stringFreqs[i];
+  const now = ctx.currentTime;
+
+  const voiceGain = ctx.createGain();
+  voiceGain.gain.setValueAtTime(0, now);
+
+  const dry = ctx.createGain();
+  dry.gain.value = 0.62;
+  const wet = ctx.createGain();
+  wet.gain.value = 0.5;
+  const conv = ctx.createConvolver();
+  conv.buffer = bodyIR;
+  conv.normalize = true;
+
+  // Body resonance: emphasize the violin's characteristic formant region
+  const formant = ctx.createBiquadFilter();
+  formant.type = 'peaking';
+  formant.frequency.value = Math.max(freq*2, 500);
+  formant.Q.value = 1.1;
+  formant.gain.value = 5;
+
+  voiceGain.connect(formant);
+  formant.connect(dry).connect(masterBus);
+  formant.connect(conv).connect(wet).connect(masterBus);
+
+  // Harmonic bank: violin bowed tone is rich in odd+even harmonics with a
+  // roughly 1/n amplitude falloff, gently low-passed so it isn't buzzy.
+  const harmonics = [1,2,3,4,5,6,7,8,9,10];
+  const oscs = [];
+  const harmGains = [];
+  harmonics.forEach((h,idx)=>{
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq*h, now);
+    const g = ctx.createGain();
+    const amp = (1/Math.pow(h,1.15)) * (h===1?1:0.85);
+    g.gain.value = amp;
+    osc.connect(g).connect(voiceGain);
+    osc.start(now);
+    oscs.push(osc);
+    harmGains.push(g);
+  });
+
+  // Slow bow-pressure wobble across the harmonics for a "live" drawn sound
+  const wobble = ctx.createOscillator();
+  wobble.frequency.value = 3.2 + Math.random()*0.6;
+  const wobbleGain = ctx.createGain();
+  wobbleGain.gain.value = freq*0.0025;
+  wobble.connect(wobbleGain);
+  oscs.forEach(o=>wobbleGain.connect(o.detune));
+  wobble.start(now);
+
+  // Slower, wider vibrato that grows in as the note sustains, like a played note
+  const vibrato = ctx.createOscillator();
+  vibrato.frequency.value = 5.2;
+  const vibratoGain = ctx.createGain();
+  vibratoGain.gain.setValueAtTime(0, now);
+  vibratoGain.gain.linearRampToValueAtTime(freq*0.008, now+0.9);
+  vibrato.connect(vibratoGain);
+  oscs.forEach(o=>vibratoGain.connect(o.detune));
+  vibrato.start(now);
+
+  // Continuous bow-friction noise, filtered around the string's register —
+  // this is what's audibly missing from a "clean" synth tone and what makes
+  // a bowed note sound scraped/drawn rather than plucked or beeped.
+  const noise = ctx.createBufferSource();
+  const nbuf = ctx.createBuffer(1, ctx.sampleRate*2, ctx.sampleRate);
+  const ndata = nbuf.getChannelData(0);
+  for(let n=0;n<ndata.length;n++) ndata[n] = Math.random()*2-1;
+  noise.buffer = nbuf;
+  noise.loop = true;
+  const noiseBP = ctx.createBiquadFilter();
+  noiseBP.type = 'bandpass';
+  noiseBP.frequency.value = freq*2.4;
+  noiseBP.Q.value = 0.6;
+  const noiseGain = ctx.createGain();
+  noiseGain.gain.value = 0.045;
+  noise.connect(noiseBP).connect(noiseGain).connect(voiceGain);
+  noise.start(now);
+
+  // Slow, natural bow attack — a played note swells in rather than snapping on
+  voiceGain.gain.linearRampToValueAtTime(0.16, now+0.11);
+
+  activeVoices[i] = {oscs, wobble, vibrato, noise, voiceGain, formant, dry, wet, conv};
+}
+
+function stopBowNote(i){
+  const ctx = audioCtx;
+  const v = activeVoices[i];
+  if(!ctx || !v) return;
+  const now = ctx.currentTime;
+  v.voiceGain.gain.cancelScheduledValues(now);
+  v.voiceGain.gain.setValueAtTime(v.voiceGain.gain.value, now);
+  // Gentle release so the string fades like a bow lifting off, not a cutoff.
+  // setTargetAtTime (not exponentialRamp) so this never throws even if the
+  // bow leaves the string before the attack ramp finished (gain still 0).
+  v.voiceGain.gain.setTargetAtTime(0, now, 0.14);
+  const stopAt = now+0.55;
+  v.oscs.forEach(o=>o.stop(stopAt));
+  v.wobble.stop(stopAt);
+  v.vibrato.stop(stopAt);
+  v.noise.stop(stopAt);
+  delete activeVoices[i];
+}
+
+function stopAllBowNotes(){
+  Object.keys(activeVoices).forEach(i=>stopBowNote(Number(i)));
+}
+
+const stringEls = [];
+for(let i=0;i<4;i++){
+  const s = document.createElement('div');
+  s.className = 'string';
+  stringEls.push(s);
+  s.addEventListener('click', ()=>tapString(i));
+  stringsWrap.appendChild(s);
+}
+
+// A plain tap (no bow drag) still gives a short, singing pluck-like tone —
+// same voice engine, just released quickly — plus the visual note fly-off.
+function tapString(i){
+  startBowNote(i);
+  setTimeout(()=>stopBowNote(i), 550);
+  flashString(i);
+}
+
+function flashString(i){
+  const s = stringEls[i];
+  s.classList.remove('plucked');
+  void s.offsetWidth;
+  s.classList.add('plucked');
+  const note = document.createElement('div');
+  note.className = 'note fly';
+  note.textContent = notes[Math.floor(Math.random()*notes.length)];
+  note.style.left = (i*32 - 6) + 'px';
+  note.style.color = palette[i % palette.length];
+  stringsWrap.appendChild(note);
+  setTimeout(()=>note.remove(), 1000);
+}
+
+// ---------- Draggable bow across strings ----------
+let bowDragging = false;
+let currentString = -1;
+let hintHidden = false;
+let lastNoteFlashAt = 0;
+
+function stringIndexAtX(clientX){
+  const wrapRect = stringsWrap.getBoundingClientRect();
+  let closest = -1, closestDist = 22;
+  stringEls.forEach((el,i)=>{
+    const r = el.getBoundingClientRect();
+    const cx = r.left + r.width/2 - wrapRect.left;
+    const dist = Math.abs((clientX - wrapRect.left) - cx);
+    if(dist < closestDist){ closest = i; closestDist = dist; }
+  });
+  return closest;
+}
+
+function handleBowMove(clientX){
+  const idx = stringIndexAtX(clientX);
+  if(idx !== currentString){
+    if(currentString !== -1) stopBowNote(currentString);
+    if(idx !== -1){
+      startBowNote(idx);
+      const t = performance.now();
+      if(t - lastNoteFlashAt > 120){ flashString(idx); lastNoteFlashAt = t; }
+    }
+    currentString = idx;
+  }
+}
+
+function startBowDrag(clientX, clientY){
+  bowDragging = true;
+  bow.classList.add('dragging');
+  if(!hintHidden){ hintHidden = true; bowHint.style.opacity = '0'; }
+  currentString = -1;
+  const wrapRect = stringsWrap.getBoundingClientRect();
+  moveBowTo(clientX, clientY, wrapRect);
+}
+function moveBowTo(clientX, clientY, wrapRect){
+  wrapRect = wrapRect || stringsWrap.getBoundingClientRect();
+  const relX = Math.max(20, Math.min(wrapRect.width-20, clientX - wrapRect.left));
+  const relY = Math.max(4, Math.min(wrapRect.height-30, clientY - wrapRect.top));
+  bow.style.left = relX + 'px';
+  bow.style.top = relY + 'px';
+  bow.style.marginLeft = '-85px';
+  handleBowMove(clientX);
+}
+function endBowDrag(){
+  bowDragging = false;
+  bow.classList.remove('dragging');
+  stopAllBowNotes();
+  currentString = -1;
+}
+
+bow.addEventListener('mousedown', (e)=>{ e.preventDefault(); startBowDrag(e.clientX, e.clientY); });
+window.addEventListener('mousemove', (e)=>{ if(bowDragging) moveBowTo(e.clientX, e.clientY); });
+window.addEventListener('mouseup', endBowDrag);
+
+bow.addEventListener('touchstart', (e)=>{
+  e.preventDefault();
+  const t = e.touches[0];
+  startBowDrag(t.clientX, t.clientY);
+}, {passive:false});
+window.addEventListener('touchmove', (e)=>{
+  if(!bowDragging) return;
+  e.preventDefault();
+  const t = e.touches[0];
+  moveBowTo(t.clientX, t.clientY);
+}, {passive:false});
+window.addEventListener('touchend', endBowDrag);
+window.addEventListener('touchcancel', endBowDrag);
+
+// ---------- Fan card flip ----------
+document.getElementById('cardFlip').addEventListener('click', function(){
+  this.classList.toggle('flipped');
+});
+
+// ---------- Wish button / balloons ----------
+document.getElementById('wishBtn').addEventListener('click', ()=>{
+  for(let i=0;i<16;i++){
+    setTimeout(()=>{
+      const b = document.createElement('div');
+      b.className = 'balloon';
+      b.style.left = (Math.random()*90)+'vw';
+      b.style.background = palette[Math.floor(Math.random()*palette.length)];
+      const duration = 4 + Math.random()*2;
+      b.style.transition = `transform ${duration}s linear, opacity ${duration}s linear`;
+      document.body.appendChild(b);
+      requestAnimationFrame(()=>{
+        b.style.transform = `translateY(-${window.innerHeight + 200}px) translateX(${(Math.random()-0.5)*120}px)`;
+        b.style.opacity = '0.9';
+      });
+      setTimeout(()=>b.remove(), duration*1000 + 200);
+    }, i*90);
+  }
+});
+</script>
+
+</body>
+</html>
